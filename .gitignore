@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Web/Node
+node_modules/
+dist/
+
+# Datos y modelos pesados (solo scripts y notas)
+data/**
+!data/README.md
+models/**
+!models/README.md
+
+# SO/Editor
+.DS_Store
+.vscode/
+.idea/

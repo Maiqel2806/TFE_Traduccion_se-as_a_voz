@@ -1,0 +1,38 @@
+
+---
+
+## 5) Checklist de documentación para la tesis (mientras desarrollas)
+
+Añade estos elementos en el **Capítulo 5** y **Apéndices** conforme avances:
+
+- **5.1 Arquitectura (figura):** diagrama cliente–servidor (colócalo en `docs-assets/` y referéncialo en el documento).  
+- **5.3 Diseño modular:** pega fragmentos de *pseudocódigo* o código clave (captura, WS, parsing de landmarks).  
+- **5.4 Datos:** incluye tabla con datasets (nombre, idioma, horas, #signantes, licencia).  
+- **5.5 Entrenamiento:** anota hiperparámetros y seeds usadas; guarda *logs* de entrenamiento.  
+- **5.6 Evaluación:** crea tablas vacías en la memoria (Top-k, BLEU/WER, latencia) y ve rellenándolas.  
+- **5.7 Accesibilidad:** checklist de **WCAG 2.2** pasado (qué criterios verificaste).  
+- **5.8 Privacidad:** explica la opción *landmarks-only*, consentimiento, y que no persistes video por defecto.  
+- **Model Cards / Datasheets:** en `models/` y `data/` coloca archivos Markdown con ficha técnica de cada modelo/dataset.  
+- **README del proyecto:** mantenlo sincronizado con lo que vas implementando (esto alimenta el **Anexo A**).
+
+**Convención de *commits*** (sugerida):  
+`feat(api): websocket MVP`, `feat(web): captura getUserMedia`, `chore: add README`, `docs: add architecture diagram`, `feat(api): parse landmarks json`, `feat(web): tts speak`, etc.
+
+---
+
+## 6) Bloque para **Anexo A** (pégalo tal cual al final de la tesis)
+
+**Anexo A. Repositorio del proyecto**  
+El código fuente, scripts de experimentación y artefactos de documentación asociados a este Trabajo Fin de Máster se encuentran disponibles en el repositorio público de GitHub:
+
+**URL:** https://github.com/Maiqel2806/TFE_Traduccion_se-as_a_voz
+
+*(El repositorio contiene las carpetas `web/`, `api/`, `models/`, `data/` y `docs-assets/`, junto con instrucciones de ejecución y archivos de configuración. Los datos utilizados proceden de **datasets públicos** citados en la memoria; no se redistribuyen directamente si sus licencias lo restringen. Se incluyen enlaces y scripts para su obtención ética y legal.)*
+
+---
+
+### Próximo paso (sugerido, hoy mismo)
+- Integrar **MediaPipe Hands/Holistic** en el **cliente** (web) y enviar un vector `Float32Array` con landmarks al backend (sustituyendo el “ping”).  
+- En el **backend**, parsear ese vector, normalizarlo y, de momento, devolver un texto de depuración (“recibí N puntos”).  
+- Después, agregamos el primer **modelo ISLR** (baseline LSTM o GCN) y la ruta de **TTS** en servidor como *fallback*.
+::contentReference[oaicite:0]{index=0}

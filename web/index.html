@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>TFE: Traducción SeñAS → Voz (MVP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <h1>TFE — MVP SeñAS→Voz</h1>
+
+    <section class="controls">
+      <label for="wsUrl">WebSocket URL</label>
+      <input id="wsUrl" type="text" value="ws://localhost:8000/ws" />
+      <button id="btnConnect">Conectar</button>
+      <button id="btnDisconnect" disabled>Desconectar</button>
+    </section>
+
+    <section class="video">
+      <video id="video" autoplay playsinline></video>
+      <div class="status" id="status">Estado: listo</div>
+    </section>
+
+    <section class="actions">
+      <button id="btnStart">Iniciar cámara</button>
+      <button id="btnStop" disabled>Detener cámara</button>
+      <button id="btnSend" disabled>Enviar ping</button>
+    </section>
+
+    <section class="output">
+      <h2>Salida de texto</h2>
+      <div id="textOut" class="text"></div>
+      <button id="btnSpeak" disabled>Leer en voz alta</button>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
